@@ -795,5 +795,7 @@
   // every visit starts from the splash, like opening the app
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   window.addEventListener("hashchange", route);
+  // the page itself never scrolls (keeps the phone frame in place when embedded)
+  window.addEventListener("scroll", () => { if (window.scrollY || window.scrollX) window.scrollTo(0, 0); });
   route();
 })();
