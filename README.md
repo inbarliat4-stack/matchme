@@ -1,6 +1,6 @@
 # Match | Me
 
-Closet organizer, outfit planner and personal stylist — a working demo of Liat Inbar's UX/UI case study ("Pinterest meets Tinder" for your own wardrobe).
+Closet organizer, outfit planner and personal stylist. A working demo, following the hi-fi Figma flow (splash, sign in, welcome, quick tour, upload with demo camera, edit, customize, save, match, save outfit, browse) — of Liat Inbar's UX/UI case study ("Pinterest meets Tinder" for your own wardrobe).
 
 **Try it:** https://inbarliat4-stack.github.io/matchme/
 
