@@ -1,4 +1,4 @@
-/* Match|Me — closet organizer, outfit planner and personal stylist (demo).
+/* Match | Me — closet organizer, outfit planner and personal stylist (demo).
    Everything lives in this browser (localStorage). The stylist is a rule-based
    simulation of the AI tool: it matches by colour, season and occasion. */
 (() => {
@@ -107,7 +107,7 @@
   const appbar = (back) => `<header class="appbar">${back ? `<a class="icon-btn" href="${back}" aria-label="Back">${I.back}</a>` : "<span></span>"}${logo()}<button class="icon-btn" data-act="menu" aria-label="Menu">${I.menu}</button></header>`;
   const head = (title, sub, cls = "") => `<div class="head ${cls}"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
   function tabbar(cur) {
-    const t = [["home", "#/home", I.home, "Upload"], ["closet", "#/closet", I.hanger, "Closet"], ["stylist", "#/stylist", I.mm, "Match|Me stylist"], ["outfits", "#/outfits", I.heart, "Outfits"], ["calendar", "#/calendar", I.cal, "Calendar"]];
+    const t = [["home", "#/home", I.home, "Upload"], ["closet", "#/closet", I.hanger, "Closet"], ["stylist", "#/stylist", I.mm, "Match | Me stylist"], ["outfits", "#/outfits", I.heart, "Outfits"], ["calendar", "#/calendar", I.cal, "Calendar"]];
     return `<nav class="tabbar" aria-label="Main">${t.map(([k, h, ic, l]) => `<a href="${h}" class="${k === "stylist" ? "mm" : ""}" aria-label="${l}" title="${l}" ${cur === k ? 'aria-current="page"' : ""}>${ic}</a>`).join("")}</nav>`;
   }
   const tile = (it, { on = false, act = "item", extra = "", cls = "" } = {}) => it ? `<button class="tile ${on ? "on" : ""} ${cls}" data-act="${act}" data-id="${esc(it.id)}" aria-pressed="${on}" aria-label="${esc(it.name)}" ${extra}><img src="${esc(it.img)}" alt="" loading="lazy"><span class="chk">${I.check}</span></button>` : "";
@@ -371,7 +371,7 @@
     if (!st || !owned(st.seed)) {
       return screen("has-tabs", `${appbar()}
       <div class="body">
-        ${head('How about <span style="color:var(--pink)">this look?</span>', "Pick one item and the Match|Me stylist builds complete outfits around it from your closet")}
+        ${head('How about <span style="color:var(--pink)">this look?</span>', "Pick one item and the Match | Me stylist builds complete outfits around it from your closet")}
         <div class="pad">${CATS.map(([k, l]) => { const its = DB.items.filter((i) => i.cat === k); return its.length ? `<div class="cat-title">${l}</div><div class="row">${its.map((i) => tile(i, { act: "st-seed" })).join("")}</div>` : ""; }).join("")}</div>
       </div>${tabbar("stylist")}`);
     }
@@ -408,7 +408,7 @@
     <div class="body">
       ${head("Browse outfits", "Browse your outfits collection")}
       <div class="chips">${chip("all", "All")}${chip("casual", "Casual")}${chip("smart", "Formal")}${chip("planned", "Planned")}</div>
-      <div class="pad" style="padding-top:10px">${list.length ? `<div class="pins">${list.map((o) => `<button class="pin" data-act="outfit" data-id="${o.id}">${board(o.items)}<div class="cap"><b>${esc(o.name)}</b>${planned.has(o.id) ? "Planned" : cap(o.occasion === "smart" ? "formal" : o.occasion)}</div></button>`).join("")}</div>` : `<p class="empty">No outfits here yet.<br><a class="link" href="#/stylist">Ask the Match|Me stylist</a></p>`}</div>
+      <div class="pad" style="padding-top:10px">${list.length ? `<div class="pins">${list.map((o) => `<button class="pin" data-act="outfit" data-id="${o.id}">${board(o.items)}<div class="cap"><b>${esc(o.name)}</b>${planned.has(o.id) ? "Planned" : cap(o.occasion === "smart" ? "formal" : o.occasion)}</div></button>`).join("")}</div>` : `<p class="empty">No outfits here yet.<br><a class="link" href="#/stylist">Ask the Match | Me stylist</a></p>`}</div>
     </div>${tabbar("outfits")}`);
   };
   function openOutfit(id) {
@@ -454,11 +454,11 @@
         ${top.length ? `<div class="bars">${top.map(([id, n]) => `<div class="bar">${tile(item(id), { act: "item" })}<span class="meter"><i style="width:${(n / max) * 100}%"></i></span><b>${n}×</b></div>`).join("")}</div>` : '<p class="sub" style="font-size:12px;color:var(--muted)">Plan a few outfits to see your stats.</p>'}
       </div>
       <div class="section"><h2>Forgotten items <span style="font-size:11px;color:var(--muted);font-weight:400">${forgotten.length} not worn in 2 months</span></h2>
-        <p style="font-size:11.5px;color:var(--muted);margin:-4px 0 8px">Tap one and Match|Me will style it for you.</p>
+        <p style="font-size:11.5px;color:var(--muted);margin:-4px 0 8px">Tap one and Match | Me will style it for you.</p>
         <div class="row">${forgotten.slice(0, 12).map((i) => tile(i, { act: "st-seed" })).join("")}</div>
       </div>
       <div class="section" id="trips"><h2>Packing lists <button class="link" data-act="new-trip">+ New trip</button></h2>
-        ${DB.trips.length ? DB.trips.map(tripCard).join("") : '<p style="font-size:12px;color:var(--muted)">Add a trip and plan an outfit for each day. Match|Me builds the packing list.</p>'}
+        ${DB.trips.length ? DB.trips.map(tripCard).join("") : '<p style="font-size:12px;color:var(--muted)">Add a trip and plan an outfit for each day. Match | Me builds the packing list.</p>'}
       </div>
       <div style="height:18px"></div>
     </div>${tabbar("calendar")}`);
@@ -485,16 +485,16 @@
     const list = DB.wish.map((id) => ({ ...item(id), price: window.MM_SHOP[id] })).filter((i) => i.id);
     return screen("has-tabs", `${appbar("#/home")}
     <div class="body pad">
-      ${head("Wish list", "Pieces saved from Match|Me suggestions")}
+      ${head("Wish list", "Pieces saved from Match | Me suggestions")}
       ${list.length ? list.map((i) => `<div class="shop-card">${tile(i, { act: "noop", cls: "shop" })}<div><b>${esc(i.name)}</b>₪${i.price}</div><button class="btn btn-primary" data-act="bought" data-id="${i.id}" style="width:auto;height:30px;padding:0 12px;font-size:10.5px">I bought it</button></div>`).join("") : '<p class="empty">Nothing saved yet.<br>The stylist suggests pieces under each look.</p>'}
       <p style="font-size:11px;color:var(--muted);margin-top:18px">In the full product these link to partner stores. In this demo, “I bought it” moves the piece into your closet.</p>
     </div>${tabbar("")}`);
   };
   R.about = () => screen("has-tabs", `${appbar("#/home")}
     <div class="body pad about">
-      ${head("About Match|Me", "")}
-      <p><b>Match|Me</b> is a closet organizer, outfit planner and personal stylist: Pinterest meets Tinder for your own wardrobe.</p>
-      <p>Photograph a piece, tag it and it lands in your virtual closet. Mix and match outfits by hand, or ask the Match|Me stylist to build looks around one item. Plan outfits on a calendar, get a packing list for trips and see which pieces you never wear.</p>
+      ${head("About Match | Me", "")}
+      <p><b>Match | Me</b> is a closet organizer, outfit planner and personal stylist: Pinterest meets Tinder for your own wardrobe.</p>
+      <p>Photograph a piece, tag it and it lands in your virtual closet. Mix and match outfits by hand, or ask the Match | Me stylist to build looks around one item. Plan outfits on a calendar, get a packing list for trips and see which pieces you never wear.</p>
       <p style="color:var(--muted);font-size:12px">This is a working demo. The stylist is a rule-based stand-in for the AI model (it matches colour, season and occasion), and everything is stored only in this browser.</p>
       <p style="color:var(--muted);font-size:12px">Designed and built by Liat Inbar.</p>
     </div>${tabbar("")}`);
@@ -642,7 +642,7 @@
       case "signin": DB.signedIn = true; save(); go("#/home"); setTimeout(() => toast(`Welcome back, ${DB.name}!`, "Your demo closet is ready."), 300); break;
       case "menu":
         if (overlay.querySelector(".menu")) { closeOverlay(); break; }
-        overlay.innerHTML = `<div class="menu" role="menu"><a href="#/wishlist">Wish list${DB.wish.length ? ` (${DB.wish.length})` : ""}</a><a href="#/calendar" data-act="to-trips">Packing lists</a><a href="#/about">About Match|Me</a><hr><button data-act="reset">Reset demo closet</button><button data-act="signout">Sign out</button></div>`;
+        overlay.innerHTML = `<div class="menu" role="menu"><a href="#/wishlist">Wish list${DB.wish.length ? ` (${DB.wish.length})` : ""}</a><a href="#/calendar" data-act="to-trips">Packing lists</a><a href="#/about">About Match | Me</a><hr><button data-act="reset">Reset demo closet</button><button data-act="signout">Sign out</button></div>`;
         break;
       case "to-trips": setTimeout(() => $("#trips")?.scrollIntoView({ behavior: "smooth" }), 120); break;
       case "reset": DB = fresh(); DB.signedIn = true; save(); S.sel.clear(); S.match = null; S.stylist = null; closeOverlay(); route(); toast("Demo closet restored"); break;
@@ -677,7 +677,7 @@
         if (then === "match") { S.match = new Set([it.id]); go("#/match"); }
         else if (then === "stylist") go(`#/stylist/${it.id}`);
         else { go("#/closet"); }
-        setTimeout(() => toast("A new item was added successfully", "to your MATCH|ME wardrobe!"), 250);
+        setTimeout(() => toast("A new item was added successfully", "to your MATCH | ME wardrobe!"), 250);
         break;
       }
 
@@ -707,7 +707,7 @@
       case "m-preview": S.preview = { ids: [...S.match], back: "#/match", occasion: guessOcc([...S.match]) }; go("#/preview"); break;
       case "p-occ": S.preview.occasion = el.dataset.v; route(); break;
       case "p-more": S.match = new Set(S.preview.ids); go("#/match"); break;
-      case "p-save": { saveOutfit(S.preview.ids, S.preview.occasion); S.sel.clear(); S.match = null; S.preview = null; go("#/outfits"); setTimeout(() => toast("A new outfit was added successfully", "to your MATCH|ME collection!"), 250); break; }
+      case "p-save": { saveOutfit(S.preview.ids, S.preview.occasion); S.sel.clear(); S.match = null; S.preview = null; go("#/outfits"); setTimeout(() => toast("A new outfit was added successfully", "to your MATCH | ME collection!"), 250); break; }
 
       case "st-seed": closeOverlay(); go(`#/stylist/${id}`); break;
       case "st-change": sheet(`<h2>Style another item</h2><p class="sub">Pick the piece you want to build a look around</p>${CATS.map(([k, l]) => { const its = DB.items.filter((i) => i.cat === k); return its.length ? `<div class="cat-title">${l}</div><div class="row">${its.map((i) => tile(i, { act: "st-seed" })).join("")}</div>` : ""; }).join("")}`); break;
@@ -717,7 +717,7 @@
       case "st-save": { const l = S.stylist.looks[S.stylist.idx]; if (!l) break; S.preview = { ids: l.ids, back: "#/stylist", occasion: S.stylist.style || guessOcc(l.ids) }; go("#/preview"); break; }
       case "st-edit": { const l = S.stylist.looks[S.stylist.idx]; if (!l) break; S.match = new Set(l.ids); go("#/match"); break; }
       case "wish": { const i = DB.wish.indexOf(id); i >= 0 ? DB.wish.splice(i, 1) : DB.wish.push(id); save(); keepScroll(route); toast(i >= 0 ? "Removed from wish list" : "Saved to your wish list"); break; }
-      case "bought": { DB.wish = DB.wish.filter((x) => x !== id); DB.items.unshift({ ...CAT.get(id), img: `assets/items/${id}.png` }); save(); route(); toast("Moved into your closet", "Match|Me can style it now."); break; }
+      case "bought": { DB.wish = DB.wish.filter((x) => x !== id); DB.items.unshift({ ...CAT.get(id), img: `assets/items/${id}.png` }); save(); route(); toast("Moved into your closet", "Match | Me can style it now."); break; }
 
       case "out-filter": S.outFilter = el.dataset.v; route(); break;
       case "outfit": openOutfit(id); break;

@@ -1,4 +1,4 @@
-/* Match|Me demo catalogue — garment photos cut from Liat's UI-kit board.
+/* Match | Me demo catalogue — garment photos cut from Liat's UI-kit board.
    cat:    closet category            slot: where it sits in an outfit
    color:  colour family (neutral ones mix with anything)
    season: all | warm | cold           style: casual | smart            */
