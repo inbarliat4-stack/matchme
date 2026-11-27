@@ -78,6 +78,12 @@ window.MM_LOOKS = [
   { id: "look-15", name: "Look No. 15", items: ["acc-3", "shirt-3", "jacket-2", "pants-1", "shoes-2"], occasion: "casual" },
   { id: "look-14", name: "Look No. 14", items: ["acc-2", "acc-8", "shirt-4", "jacket-7", "pants-4", "shoes-1"], occasion: "smart" },
   { id: "look-13", name: "Look No. 13", items: ["acc-4", "shirt-2", "pants-3", "acc-8", "shoes-5"], occasion: "smart" },
+  { id: "look-12", name: "Look No. 12", items: ["acc-1", "top-2", "dress-8", "acc-5", "shoes-5"], occasion: "casual" },
+  { id: "look-11", name: "Look No. 11", items: ["shirt-1", "pants-4", "acc-8", "acc-2", "shoes-1"], occasion: "smart" },
+  { id: "look-10", name: "Look No. 10", items: ["jacket-4", "top-3", "pants-2", "shoes-6"], occasion: "casual" },
+  { id: "look-09", name: "Look No. 9", items: ["jacket-7", "dress-1", "acc-6", "shoes-4"], occasion: "smart" },
+  { id: "look-08", name: "Look No. 8", items: ["shirt-5", "pants-5", "acc-5", "shoes-2"], occasion: "casual" },
+  { id: "look-07", name: "Look No. 7", items: ["acc-4", "jacket-5", "top-7", "pants-3", "shoes-4"], occasion: "smart" },
 ];
 
 window.MM_CATS = [

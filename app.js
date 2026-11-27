@@ -182,7 +182,7 @@
       const ids = c.its.map((i) => i.id);
       if (out.some((o) => ids.filter((x) => !o.ids.includes(x)).length < 2)) continue;
       out.push({ ids, why: why(c.its, seed, want) });
-      if (out.length === 5) break;
+      if (out.length === 8) break;
     }
     return out;
   }
@@ -220,8 +220,9 @@
 
   /* ----- splash, sign in, welcome, tour ----- */
   R.splash = () => {
-    setTimeout(() => { if (!location.hash || location.hash === "#/" || location.hash === "#/splash") go("#/signin"); }, 1900);
-    return screen("splash light-status", `<div style="text-align:center" data-act="go" data-h="#/signin">${logo("xl")}</div>`);
+    setTimeout(() => { if (!location.hash || location.hash === "#/" || location.hash === "#/splash") go("#/signin"); }, 2800);
+    // logo motion from the design: a line, then the two Ms, then the letters fill in
+    return screen("splash light-status", `<div style="text-align:center" data-act="go" data-h="#/signin"><span class="logo xl anim" aria-label="Match | Me"><b>M</b><s>atch</s><i></i><b>M</b><s>e</s></span></div>`);
   };
   R.signin = () => screen("signin light-status", `
     <div class="body">
@@ -815,7 +816,7 @@
         S.draft = null; S.photo = null;
         const then = el.dataset.then;
         if (then === "match") { S.match = new Set([it.id]); go("#/match"); }
-        else if (then === "stylist") go(`#/stylist/${it.id}`);
+        else if (then === "stylist") { S.sel = new Set([it.id]); S.filter = { season: "", style: "", color: "" }; go("#/closet"); setTimeout(() => { const t = $(`.tile[data-id="${it.id}"]`); t?.scrollIntoView({ block: "nearest", inline: "nearest" }); openZoom(it.id); }, 350); }
         else { go("#/closet"); setTimeout(() => toast("Added to your wardrobe", it.name), 250); }
         break;
       }

@@ -387,3 +387,16 @@ img { display: block; max-width: 100%; }
 /* sticky footers: solid so content never shows through */
 .closet-actions { background: #fff; box-shadow: 0 -10px 14px #fff; }
 .closet-actions .btn[disabled] { opacity: 1; background: #f7bdd0; box-shadow: none; color: #fff; }
+
+/* splash logo motion (from the design GIF): line → the two Ms → letters unfold */
+.logo.anim { gap: 0; }
+.logo.anim b, .logo.anim s { font-weight: inherit; text-decoration: none; display: inline-block; }
+.logo.anim i { margin: 0 16px; transform-origin: center; animation: mm-line .55s cubic-bezier(.2,.8,.2,1) .15s both; }
+.logo.anim b { animation: mm-fade .45s ease .7s both; }
+.logo.anim s { overflow: hidden; white-space: nowrap; vertical-align: bottom; max-width: 0; animation: mm-grow .75s cubic-bezier(.3,.7,.2,1) 1.2s forwards; }
+@keyframes mm-line { from { transform: scaleY(0); opacity: 0; } }
+@keyframes mm-fade { from { opacity: 0; transform: translateY(6px); } }
+@keyframes mm-grow { to { max-width: 4.2em; } }
+@media (prefers-reduced-motion: reduce) { .logo.anim i, .logo.anim b { animation: none; } .logo.anim s { animation: none; max-width: none; } }
+.zc-img { overflow: hidden; }
+.zc-img img { height: 100%; width: auto; }
