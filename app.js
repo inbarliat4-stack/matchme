@@ -263,7 +263,7 @@
 
   /* ----- upload ----- */
   R.home = () => screen("has-tabs", `${appbar()}
-    <div class="body pad">
+    <div class="body pad upload">
       ${head("Upload a  photo", "Take a new photo or upload from gallery<br>and see how it fits in your wardrobe")}
       <div class="upload-hero">
         <button class="cam" data-act="camera" aria-label="Take a photo">${I.camera}</button>
