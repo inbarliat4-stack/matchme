@@ -159,8 +159,6 @@ img { display: block; max-width: 100%; }
 .tools button:hover { border-color: var(--pink); color: var(--pink); }
 .tools button[aria-pressed="true"]:hover { color: #fff; }
 .tool-hint { text-align: center; font-size: 11px; color: var(--muted); min-height: 15px; }
-.zoom { display: flex; align-items: center; gap: 10px; padding: 2px 40px 0; font-size: 11px; color: var(--muted); }
-.zoom input { flex: 1; accent-color: var(--pink); }
 
 /* item form */
 .preview { width: 150px; height: 190px; margin: 0 auto; border: 2px solid var(--pink); border-radius: 4px; background: #fff; display: grid; place-items: center; overflow: hidden; }
@@ -439,3 +437,10 @@ img { display: block; max-width: 100%; }
 .body.upload .cam { margin-top: 48px; }
 .up-cap { margin-top: 35px; }
 .up-note { margin-top: 105px; }
+
+/* footers sit above the cards and their zoom buttons */
+.closet-actions { position: sticky; z-index: 20; }
+.pin .zoom, .tile .zoom { z-index: 2; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.pin .zoom { width: 26px; height: 26px; }
+.board { isolation: isolate; }
+.pin .zoom, .tile .zoom { z-index: 5; }
