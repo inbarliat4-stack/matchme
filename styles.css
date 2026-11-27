@@ -420,3 +420,22 @@ img { display: block; max-width: 100%; }
 .w-enjoy { font-size: 23px; font-weight: 800; gap: 10px; }
 .w-enjoy span { background: none; box-shadow: none; padding: 0; color: #fff; font: 700 23px/1 var(--f-logo); gap: 7px; text-shadow: 0 1px 2px rgba(96,3,46,.45), 0 0 10px rgba(96,3,46,.25); }
 .w-enjoy span i { width: 2px; height: 1.1em; background: #fff; }
+/* ===== exact Figma proportions: upload screen + heavier type ===== */
+.logo { font-weight: 400; font-size: 25px; }
+.logo.xl { font-weight: 300; }
+.appbar { height: 56px; }
+.head p, .up-s, .gallery-note, .up-note { color: #6f6f6f; font-weight: 400; }
+.tabbar a svg { width: 31px; height: 31px; stroke-width: 1.6; }
+.tabbar a.mm svg { width: 44px; height: 38px; }
+.body.upload { display: block; padding: 0 46px; text-align: center; overflow: hidden; }
+.up-t { margin: 52px 0 0; font: 600 22px/36px var(--f); color: #555; }
+.up-s { margin: 6px 0 0; font-size: 13.5px; line-height: 20px; }
+.body.upload .cam { width: 182px; height: 182px; margin: 46px auto 0; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #f3a5ac 0%, #e9638c 45%, #dc2f6c 85%); box-shadow: 0 8px 18px rgba(0,0,0,.22); }
+.body.upload .cam svg { width: 104px; height: 104px; }
+.up-cap { display: block; margin-top: 22px; font: 700 23px/36px var(--f); color: #555; }
+.up-note { margin: 103px 0 8px; font-size: 13.5px; line-height: 20px; }
+.up-btn { height: 50px; border-radius: 25px; font-size: 14px; background: linear-gradient(180deg, #ee3675, #f6a1b6); }
+.up-s { margin-top: 12px; }
+.body.upload .cam { margin-top: 48px; }
+.up-cap { margin-top: 35px; }
+.up-note { margin-top: 105px; }

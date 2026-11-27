@@ -262,15 +262,16 @@
   };
 
   /* ----- upload ----- */
-  R.home = () => screen("has-tabs", `${appbar()}
-    <div class="body pad upload">
-      ${head("Upload a  photo", "Take a new photo or upload from gallery<br>and see how it fits in your wardrobe")}
-      <div class="upload-hero">
-        <button class="cam" data-act="camera" aria-label="Take a photo">${I.camera}</button>
-        <span class="cap">Take a photo</span>
-      </div>
-      <p class="gallery-note">You can also add a photo from gallery</p>
-      <button class="btn btn-primary" data-act="gallery">Upload a photo</button>
+  /* exact layout of the Figma "Upload a photo" screen (1125px frame scaled to 390) */
+  const CAM_SOLID = '<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="7.5" stroke-linejoin="round"><path d="M14 31h17l8-9h22l8 9h17v45H14z"/><circle cx="50" cy="52" r="15"/></svg>';
+  R.home = () => screen("has-tabs upload-screen", `${appbar()}
+    <div class="body upload">
+      <h1 class="up-t">Upload a  photo</h1>
+      <p class="up-s">Take a new photo or upload from gallery<br>and see how it fits in your wardrobe</p>
+      <button class="cam" data-act="camera" aria-label="Take a photo">${CAM_SOLID}</button>
+      <span class="up-cap">Take a photo</span>
+      <p class="up-note">You can also add a photo from gallery</p>
+      <button class="btn btn-primary up-btn" data-act="gallery">Upload a photo</button>
     </div>${tabbar("home")}`);
 
   R.camera = () => screen("camera light-status", `
