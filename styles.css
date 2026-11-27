@@ -276,12 +276,11 @@ img { display: block; max-width: 100%; }
 .screen.grey { background: #f2f2f2; }
 .screen.grey .appbar, .screen.grey .tabbar { background: #f2f2f2; }
 
-/* sign in: clothes rack behind the gradient */
-.signin { overflow: hidden; }
-.rack { position: absolute; left: -20px; right: -20px; top: 70px; height: 300px; display: flex; justify-content: center; opacity: .32; pointer-events: none; }
-.rack::before { content: ""; position: absolute; left: 30px; right: 30px; top: 6px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.9); }
-.rack img { width: 80px; height: 230px; object-fit: contain; margin: 14px -14px 0; mix-blend-mode: multiply; transform: rotate(calc((var(--k) - 3) * 2deg)); }
+/* sign in: the design photo, full bleed */
+.signin { background: #1f9bb0 url(assets/signin-bg.png) center top / cover no-repeat; }
+.signin::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.18) 48%, rgba(0,0,0,.55) 100%); pointer-events: none; }
 .signin .body { position: relative; z-index: 1; }
+.signin .brand { text-shadow: 0 2px 12px rgba(0,0,0,.35); }
 
 /* welcome */
 .welcome { background: var(--grad); color: #fff; }

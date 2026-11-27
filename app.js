@@ -224,7 +224,6 @@
     return screen("splash light-status", `<div style="text-align:center" data-act="go" data-h="#/signin">${logo("xl")}</div>`);
   };
   R.signin = () => screen("signin light-status", `
-    <div class="rack" aria-hidden="true">${["jacket-4", "shirt-3", "dress-7", "top-3", "jacket-2", "dress-1", "shirt-1"].map((id, k) => `<img src="assets/items/${id}.png" alt="" style="--k:${k}">`).join("")}</div>
     <div class="body">
       <div class="brand">${logo("xl")}<p>A smart wardrobe organizer,<br>look planner and personal stylist</p></div>
       <div class="sso">
