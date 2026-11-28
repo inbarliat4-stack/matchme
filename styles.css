@@ -444,3 +444,20 @@ img { display: block; max-width: 100%; }
 .pin .zoom { width: 26px; height: 26px; }
 .board { isolation: isolate; }
 .pin .zoom, .tile .zoom { z-index: 5; }
+
+/* ===== welcome: updated design ===== */
+.welcome { background: linear-gradient(180deg, #ee3675 0%, #f08b98 55%, #f3cbb5 100%); }
+.welcome .body { display: block; position: relative; padding: 0; cursor: pointer; }
+.w-logo { position: absolute; top: 28px; left: 0; right: 0; text-align: center; }
+.w-logo .logo { color: #fff; font: 400 31px/1 var(--f-logo); gap: 12px; }
+.w-logo .logo i { width: 1.5px; height: 1.6em; }
+.w-mid { position: absolute; top: 230px; left: 0; right: 0; text-align: center; margin: 0; }
+.w-mid h1 { font: 800 30px/1.17 var(--f-logo); letter-spacing: -.2px; margin: 0; color: #fff; }
+.w-mid p { margin: 22px 0 0; font: 300 21px/1 var(--f-logo); color: #fff; opacity: 1; letter-spacing: .2px; }
+.welcome .w-tour { position: absolute; left: 57px; top: 585px; display: flex; align-items: center; gap: 18px; text-decoration: none; text-shadow: none; color: #fff; }
+.w-tour-t { display: flex; flex-direction: column; gap: 4px; }
+.welcome .w-tour b { font: 700 26px/1.05 var(--f-logo); color: #fff236; text-shadow: none; }
+.welcome .w-tour span span, .w-tour-t > span { font: 600 18px/1.1 var(--f-logo); color: #fff; opacity: 1; margin: 0; grid-column: auto; }
+.welcome .w-tour svg { width: 26px; height: 26px; color: #fff; stroke-width: 3; }
+.w-tour:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.w-skip { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; margin: 0; font: 500 12px/1 var(--f); color: rgba(96,3,46,.55); }

@@ -235,14 +235,13 @@
       </div>
       <p class="note">Demo: every option opens the same sample closet.<br>Your photos and outfits stay on this device.</p>
     </div>`);
+  /* welcome, as in the updated design: logo, headline, and "New user? Get a quick tour" (tap anywhere else to continue) */
   R.welcome = () => screen("welcome light-status", `
-    <div class="body">
-      <div style="text-align:center;margin-top:26px">${logo("lg")}</div>
+    <div class="body" data-act="go" data-h="#/home">
+      <div class="w-logo">${logo()}</div>
       <div class="w-mid"><h1>Be your own best<br>personal stylist</h1><p>Organize.Style.Plan.Pack</p></div>
-      <div class="w-foot">
-        <a class="w-tour" href="#/tour/1"><b>New user?</b> ${I.chev}<span>Get a quick tour</span></a>
-        <a class="w-enjoy" href="#/home">Enjoy <span>Match<i></i>Me</span> !</a>
-      </div>
+      <a class="w-tour" href="#/tour/1" data-act="go" data-h="#/tour/1"><span class="w-tour-t"><b>New user?</b><span>Get a quick tour</span></span>${I.chev}</a>
+      <p class="w-skip">Tap anywhere to start</p>
     </div>`);
   R.tour = (n) => {
     const k = Math.min(4, Math.max(1, Number(n) || 1)), s = TOUR[k - 1];
